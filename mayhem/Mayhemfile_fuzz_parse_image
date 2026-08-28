@@ -1,0 +1,18 @@
+# Mayhem target: fuzz_parse_image (libFuzzer, built by mayhem/build.sh from the additive
+# mayhem/fuzz/ crate at /mayhem/fuzz_parse_image; net-new port, upstream ships no fuzz/ of its
+# own). Treats the raw input directly as a FAT12/16/32 disk image and exercises the READ path:
+# boot-sector/BPB parsing, FAT table walking, short+long (LFN) directory-entry parsing, and file
+# content reads over the whole tree.
+#
+# Seeded from the project's own real fixture images (resources/{fat12,fat16,fat32}.img, generated
+# by scripts/create-test-img.sh via mkfs.vfat) so the fuzzer starts from valid, richly-populated
+# images (nested dirs, long file names, 1000-line file) across all three FAT types instead of
+# needing to discover a valid boot sector from nothing.
+project: savantenvs/rust-fatfs
+target: fuzz_parse_image
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_parse_image/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_parse_image
+    libfuzzer: true

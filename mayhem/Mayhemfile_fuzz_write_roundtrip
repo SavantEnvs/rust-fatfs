@@ -1,0 +1,16 @@
+# Mayhem target: fuzz_write_roundtrip (libFuzzer, built by mayhem/build.sh from the additive
+# mayhem/fuzz/ crate at /mayhem/fuzz_write_roundtrip; net-new port, upstream ships no fuzz/ of its
+# own). Formats a small, always-valid FAT volume in memory, then drives a bounded sequence of
+# create/write/read/rename/remove operations chosen from the fuzzer's bytes -- exercising the
+# WRITE path (cluster allocation, FAT chain updates, directory-entry writes, LFN allocation,
+# truncation, rename, deletion) that fuzz_parse_image (raw bytes as an image) essentially never
+# reaches. Every write is immediately read back and compared byte-for-byte in the harness itself.
+#
+# The input entirely drives an in-harness op sequence (volume geometry + operation selection), so
+# there is no natural upstream fixture to seed from; none is declared (server-accumulated corpus
+# only).
+project: savantenvs/rust-fatfs
+target: fuzz_write_roundtrip
+cmds:
+  - cmd: /mayhem/fuzz_write_roundtrip
+    libfuzzer: true

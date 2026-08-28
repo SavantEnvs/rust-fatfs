@@ -1,0 +1,4 @@
+fuzz/target/
+kat/target/
+fuzz/corpus/
+fuzz/artifacts/

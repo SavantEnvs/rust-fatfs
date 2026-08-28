@@ -1,0 +1,17 @@
+[package]
+name = "rust-fatfs-mayhem-kat"
+version = "0.0.0"
+authors = ["Automatically generated"]
+publish = false
+edition = "2021"
+
+[[bin]]
+name = "kat_probe"
+path = "src/main.rs"
+
+[dependencies]
+fatfs = { path = "../..", default-features = false, features = ["std", "alloc", "lfn", "unicode", "chrono"] }
+
+# Prevent this additive crate from being swept into any workspace upstream might add later.
+[workspace]
+members = ["."]
